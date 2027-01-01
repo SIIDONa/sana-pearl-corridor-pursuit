@@ -1,0 +1,6 @@
+.godot/
+android/
+build/*.apk
+*.tmp
+*.tmp.wav
+__pycache__/

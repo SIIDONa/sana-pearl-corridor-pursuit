@@ -1,0 +1,273 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/GameHUD.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/MiniMap.gd" id="2_minimap"]
+[ext_resource type="Texture2D" path="res://assets/ui/pearl_icon.png" id="3_pearl"]
+[ext_resource type="PackedScene" path="res://scenes/ui/TouchControls.tscn" id="4_touch"]
+
+[node name="GameHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeftCard" type="PanelContainer" parent="Root"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 314.0
+offset_bottom = 122.0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/TopLeftCard"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Root/TopLeftCard/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="HeaderRow" type="HBoxContainer" parent="Root/TopLeftCard/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="PearlBadge" type="TextureRect" parent="Root/TopLeftCard/Margin/VBox/HeaderRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_pearl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthLabel" type="Label" parent="Root/TopLeftCard/Margin/VBox/HeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.85, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "HERO HP: 100 / 100"
+
+[node name="HealthBar" type="ProgressBar" parent="Root/TopLeftCard/Margin/VBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="StatusRow" type="HBoxContainer" parent="Root/TopLeftCard/Margin/VBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="ClueLabel" type="Label" parent="Root/TopLeftCard/Margin/VBox/StatusRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "CLUES: 0 / 1"
+
+[node name="StateBadge" type="Label" parent="Root/TopLeftCard/Margin/VBox/StatusRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.80, 0.35, 1)
+theme_override_font_sizes/font_size = 14
+text = "EXPLORING"
+horizontal_alignment = 2
+
+[node name="ObjectiveBanner" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -255.0
+offset_top = 14.0
+offset_right = 255.0
+offset_bottom = 84.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/ObjectiveBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="VBox" type="VBoxContainer" parent="Root/ObjectiveBanner/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="MissionTitle" type="Label" parent="Root/ObjectiveBanner/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.97, 0.81, 0.35, 1)
+theme_override_font_sizes/font_size = 14
+text = "CHAPTER 1: THE PEARL TRACE"
+horizontal_alignment = 1
+
+[node name="ObjectiveText" type="Label" parent="Root/ObjectiveBanner/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Explore the New York plaza & locate the first intelligence clue."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MiniMapCard" type="PanelContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -238.0
+offset_top = 14.0
+offset_right = -94.0
+offset_bottom = 158.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="MiniMap" type="Control" parent="Root/MiniMapCard"]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_minimap")
+
+[node name="ToastBanner" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 94.0
+offset_right = 280.0
+offset_bottom = 136.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/ToastBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 6
+
+[node name="ToastLabel" type="Label" parent="Root/ToastBanner/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.88, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+text = "Intelligence Clue Secured"
+horizontal_alignment = 1
+
+[node name="InteractPrompt" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -108.0
+offset_right = 190.0
+offset_bottom = -60.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/InteractPrompt"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="InteractLabel" type="Label" parent="Root/InteractPrompt/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.90, 0.52, 1)
+theme_override_font_sizes/font_size = 16
+text = "[USE / E] Collect Intelligence Clue"
+horizontal_alignment = 1
+
+[node name="TouchControls" parent="Root" instance=ExtResource("4_touch")]
+layout_mode = 1
+
+[node name="MissionFailOverlay" type="Control" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root/MissionFailOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.02, 0.03, 0.78)
+
+[node name="Card" type="PanelContainer" parent="Root/MissionFailOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.0
+offset_top = -110.0
+offset_right = 220.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/MissionFailOverlay/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Root/MissionFailOverlay/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="FailTitle" type="Label" parent="Root/MissionFailOverlay/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1.0, 0.32, 0.28, 1)
+theme_override_font_sizes/font_size = 26
+text = "MISSION FAILED"
+horizontal_alignment = 1
+
+[node name="FailReasonLabel" type="Label" parent="Root/MissionFailOverlay/Card/Margin/VBox"]
+layout_mode = 2
+text = "Hero neutralized in the New York Security Corridor."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BtnRow" type="HBoxContainer" parent="Root/MissionFailOverlay/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BtnRetryCheckpoint" type="Button" parent="Root/MissionFailOverlay/Card/Margin/VBox/BtnRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RETRY CHECKPOINT"
+
+[node name="BtnRestartMission" type="Button" parent="Root/MissionFailOverlay/Card/Margin/VBox/BtnRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "RESTART CHAPTER"

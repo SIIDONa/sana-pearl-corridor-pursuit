@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/MissionTarget.gd" id="1_8orlj"]
+[ext_resource type="PackedScene" path="res://assets/models/world/pearl_containment_case.glb" id="2_5o357"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_r8snc"]
+radius = 2.8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8hrt5"]
+size = Vector3(1.15, 1.25, 0.75)
+
+[node name="MissionTarget" type="Area3D" unique_id=2011449311]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_8orlj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=502840758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_r8snc")
+
+[node name="CasePivot" type="Node3D" parent="." unique_id=9799556]
+
+[node name="ContainmentCase" type="Node3D" parent="CasePivot" unique_id=442236888 instance=ExtResource("2_5o357")]
+
+[node name="PedestalCol" type="StaticBody3D" parent="." unique_id=1451745187]
+
+[node name="@CollisionShape3D@15" type="CollisionShape3D" parent="PedestalCol" unique_id=1623272691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 0)
+shape = SubResource("BoxShape3D_8hrt5")
+
+[node name="GlowLight" type="OmniLight3D" parent="." unique_id=128405251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+light_color = Color(0.4, 0.9, 0.95, 1)
+light_energy = 2.0
+omni_range = 8.0

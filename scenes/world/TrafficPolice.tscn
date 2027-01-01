@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/TrafficVehicle.gd" id="1_jq1c1"]
+[ext_resource type="PackedScene" path="res://assets/models/world/ny_police_car.glb" id="2_1utoo"]
+
+[node name="TrafficVehicle" type="Node3D" unique_id=419978812]
+script = ExtResource("1_jq1c1")
+
+[node name="ModelPivot" type="Node3D" parent="." unique_id=1926894406]
+
+[node name="VehicleMesh" type="Node3D" parent="ModelPivot" unique_id=68459211 instance=ExtResource("2_1utoo")]

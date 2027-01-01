@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/Chopper.gd" id="1_8meys"]
+[ext_resource type="PackedScene" path="res://assets/models/world/helicopter.glb" id="2_h3n1h"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/helicopter_loop.ogg" id="3_wb4oy"]
+
+[node name="Chopper" type="Node3D" unique_id=1543199914]
+script = ExtResource("1_8meys")
+
+[node name="HelicopterMesh" type="Node3D" parent="." unique_id=1992957323 instance=ExtResource("2_h3n1h")]
+
+[node name="SearchLight" type="SpotLight3D" parent="." unique_id=416244998]
+transform = Transform3D(1, 0, 0, 0, 0.42261824, 0.9063078, 0, -0.9063078, 0.42261824, 0, -0.6, -1.8)
+light_color = Color(1, 0.95, 0.8, 1)
+light_energy = 4.0
+spot_range = 48.0
+spot_angle = 24.0
+
+[node name="RotorAudio" type="AudioStreamPlayer3D" parent="." unique_id=1117368502]
+stream = ExtResource("3_wb4oy")
+volume_db = -8.0
+unit_size = 18.0
+autoplay = true
+max_distance = 75.0
+bus = &"Ambience"

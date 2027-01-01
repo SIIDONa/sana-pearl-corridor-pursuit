@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/world/statue_of_liberty.glb" id="1_7tlvj"]
+[ext_resource type="PackedScene" path="res://assets/models/world/brooklyn_bridge.glb" id="2_wb8e1"]
+[ext_resource type="Texture2D" path="res://assets/textures/ny_skyscraper.png" id="3_cm4up"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xx668"]
+sky_top_color = Color(0.16, 0.42, 0.82, 1)
+sky_horizon_color = Color(0.58, 0.78, 0.96, 1)
+ground_bottom_color = Color(0.09, 0.14, 0.22, 1)
+ground_horizon_color = Color(0.32, 0.48, 0.66, 1)
+sun_angle_max = 28.0
+
+[sub_resource type="Sky" id="Sky_06qle"]
+sky_material = SubResource("ProceduralSkyMaterial_xx668")
+
+[sub_resource type="Environment" id="Environment_5cyo5"]
+background_mode = 2
+sky = SubResource("Sky_06qle")
+ambient_light_source = 3
+ambient_light_energy = 0.75
+fog_enabled = true
+fog_light_color = Color(0.6, 0.75, 0.92, 1)
+fog_density = 0.002
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gurp1"]
+albedo_color = Color(0.07, 0.24, 0.4, 1)
+metallic = 0.35
+roughness = 0.18
+
+[sub_resource type="BoxMesh" id="BoxMesh_l1i2u"]
+size = Vector3(440, 0.4, 270)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3qh12"]
+albedo_color = Color(0.28, 0.36, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="BoxMesh_8a7xn"]
+size = Vector3(24, 2.2, 24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lbqwj"]
+albedo_color = Color(0.75, 0.82, 0.92, 1)
+albedo_texture = ExtResource("3_cm4up")
+metallic = 0.25
+roughness = 0.35
+uv1_scale = Vector3(3, 8, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mtxdi"]
+size = Vector3(18, 54, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_gno4w"]
+size = Vector3(16, 72, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_3j8qs"]
+size = Vector3(15, 58, 15)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sjoki"]
+size = Vector3(20, 86, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lp835"]
+albedo_color = Color(0.84, 0.9, 0.98, 1)
+albedo_texture = ExtResource("3_cm4up")
+metallic = 0.45
+roughness = 0.25
+uv1_scale = Vector3(4, 12, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ghuby"]
+size = Vector3(22, 118, 22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ogec5"]
+size = Vector3(18, 82, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6gkli"]
+size = Vector3(16, 64, 16)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qo4ur"]
+size = Vector3(18, 76, 18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qjimb"]
+size = Vector3(20, 62, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7fcas"]
+size = Vector3(22, 68, 22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y2wxm"]
+size = Vector3(24, 96, 24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y0rvb"]
+size = Vector3(20, 88, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_engh6"]
+albedo_color = Color(0.88, 0.92, 0.96, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="BoxMesh_qibo0"]
+size = Vector3(1.4, 22, 1.4)
+
+[node name="NewYorkHarborBackdrop" type="Node3D" unique_id=990500869]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2077046467]
+environment = SubResource("Environment_5cyo5")
+
+[node name="SunLight" type="DirectionalLight3D" parent="." unique_id=1689309963]
+transform = Transform3D(0.8290376, 0.34427354, -0.44065002, 0, 0.7880108, 0.6156615, 0.5591929, -0.51040655, 0.65329057, 0, 0, 0)
+light_color = Color(1, 0.94, 0.84, 1)
+light_energy = 1.45
+shadow_enabled = true
+directional_shadow_max_distance = 90.0
+
+[node name="HarborWater" type="MeshInstance3D" parent="." unique_id=1620601619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5, -185)
+material_override = SubResource("StandardMaterial3D_gurp1")
+mesh = SubResource("BoxMesh_l1i2u")
+
+[node name="LibertyIsland" type="MeshInstance3D" parent="." unique_id=1790192941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, -1.6, -126)
+material_override = SubResource("StandardMaterial3D_3qh12")
+mesh = SubResource("BoxMesh_8a7xn")
+
+[node name="StatueOfLiberty" type="Node3D" parent="." unique_id=1094207570 instance=ExtResource("1_7tlvj")]
+transform = Transform3D(1.0153897, 0, -0.5398923, 0, 1.15, 0, 0.5398923, 0, 1.0153897, 54, -0.5, -126)
+
+[node name="BrooklynBridge" type="Node3D" parent="." unique_id=1551059015 instance=ExtResource("2_wb8e1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16, -2.2, -104)
+
+[node name="SkyTower_0" type="MeshInstance3D" parent="." unique_id=186736867]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88, 24.8, -150)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_mtxdi")
+
+[node name="SkyTower_1" type="MeshInstance3D" parent="." unique_id=1067203344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 33.8, -162)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_gno4w")
+
+[node name="SkyTower_2" type="MeshInstance3D" parent="." unique_id=828112494]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48, 26.8, -148)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_3j8qs")
+
+[node name="SkyTower_3" type="MeshInstance3D" parent="." unique_id=365645348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32, 40.8, -168)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_sjoki")
+
+[node name="SkyTower_4" type="MeshInstance3D" parent="." unique_id=1915950507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 56.8, -175)
+material_override = SubResource("StandardMaterial3D_lp835")
+mesh = SubResource("BoxMesh_ghuby")
+
+[node name="SkyTower_5" type="MeshInstance3D" parent="." unique_id=2121894961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 38.8, -164)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_ogec5")
+
+[node name="SkyTower_6" type="MeshInstance3D" parent="." unique_id=382205277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 29.8, -152)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_6gkli")
+
+[node name="SkyTower_7" type="MeshInstance3D" parent="." unique_id=61472326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 35.8, -172)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_qo4ur")
+
+[node name="SkyTower_8" type="MeshInstance3D" parent="." unique_id=425073799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72, 28.8, -165)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_qjimb")
+
+[node name="SkyTower_9" type="MeshInstance3D" parent="." unique_id=356709318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -98, 31.8, -182)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_7fcas")
+
+[node name="SkyTower_10" type="MeshInstance3D" parent="." unique_id=1765544839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 45.8, -196)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_y2wxm")
+
+[node name="SkyTower_11" type="MeshInstance3D" parent="." unique_id=706631909]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 41.8, -192)
+material_override = SubResource("StandardMaterial3D_lbqwj")
+mesh = SubResource("BoxMesh_y0rvb")
+
+[node name="CentralSpire" type="MeshInstance3D" parent="." unique_id=955596904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 126, -175)
+material_override = SubResource("StandardMaterial3D_engh6")
+mesh = SubResource("BoxMesh_qibo0")

@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/IntelClue.gd" id="1_73l50"]
+[ext_resource type="PackedScene" path="res://assets/models/world/sana_pearl_pickup.glb" id="2_02krq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_owkav"]
+radius = 2.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1iux"]
+transparency = 1
+albedo_color = Color(1, 0.85, 0.3, 0.85)
+metallic = 0.8
+roughness = 0.3
+emission_enabled = true
+emission = Color(1, 0.8, 0.25, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_q6wmc"]
+inner_radius = 0.72
+outer_radius = 0.88
+
+[node name="IntelClue" type="Area3D" unique_id=1097489781]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("1_73l50")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1965479552]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("SphereShape3D_owkav")
+
+[node name="VisualPivot" type="Node3D" parent="." unique_id=1744074271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+
+[node name="PearlOrb" type="Node3D" parent="VisualPivot" unique_id=2102463104 instance=ExtResource("2_02krq")]
+
+[node name="BeaconLight" type="OmniLight3D" parent="." unique_id=836533248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+light_color = Color(1, 0.82, 0.32, 1)
+light_energy = 2.4
+omni_range = 7.5
+
+[node name="FloorRing" type="MeshInstance3D" parent="." unique_id=1603550607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+material_override = SubResource("StandardMaterial3D_g1iux")
+mesh = SubResource("TorusMesh_q6wmc")

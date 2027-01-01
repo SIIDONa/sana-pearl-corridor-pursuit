@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/boot/CinematicIntro.gd" id="1_oem23"]
+[ext_resource type="PackedScene" path="res://scenes/world/NewYorkHarborBackdrop.tscn" id="2_uct5l"]
+[ext_resource type="Texture2D" path="res://assets/textures/ny_sidewalk.png" id="3_ecxr4"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/sana_hero.glb" id="4_2kecj"]
+[ext_resource type="PackedScene" path="res://assets/models/world/sana_pearl_pickup.glb" id="5_es5a8"]
+[ext_resource type="PackedScene" path="res://scenes/world/Chopper.tscn" id="6_1vb84"]
+[ext_resource type="Script" path="res://scripts/world/Chopper.gd" id="7_ppcxg"]
+[ext_resource type="Texture2D" path="res://assets/ui/sana_pearl_logo.png" id="8_knn28"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_an5xb"]
+albedo_color = Color(0.16, 0.19, 0.24, 1)
+albedo_texture = ExtResource("3_ecxr4")
+roughness = 0.75
+uv1_scale = Vector3(4, 4, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vfqi1"]
+size = Vector3(12, 0.6, 12)
+
+[node name="CinematicIntro" type="Control" unique_id=1884219799]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_oem23")
+
+[node name="Stage3D" type="Node3D" parent="." unique_id=307468098]
+
+[node name="HarborBackdrop" type="Node3D" parent="Stage3D" unique_id=990500869 instance=ExtResource("2_uct5l")]
+
+[node name="HeroOverlook" type="MeshInstance3D" parent="Stage3D" unique_id=83782277]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+material_override = SubResource("StandardMaterial3D_an5xb")
+mesh = SubResource("BoxMesh_vfqi1")
+
+[node name="HeroShowcase" type="Node3D" parent="Stage3D" unique_id=1518010229]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="HeroMesh" type="Node3D" parent="Stage3D/HeroShowcase" unique_id=1246871898 instance=ExtResource("4_2kecj")]
+
+[node name="FloatingPearl" type="Node3D" parent="Stage3D" unique_id=382099263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 2.1, 0.5)
+
+[node name="PearlOrb" type="Node3D" parent="Stage3D/FloatingPearl" unique_id=2102463104 instance=ExtResource("5_es5a8")]
+
+[node name="Chopper" type="Node3D" parent="Stage3D" unique_id=1543199914 instance=ExtResource("6_1vb84")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 14, -34)
+script = ExtResource("7_ppcxg")
+
+[node name="CinematicCamRig" type="Node3D" parent="Stage3D" unique_id=803533425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 7.5, -22)
+
+[node name="Camera3D" type="Camera3D" parent="Stage3D/CinematicCamRig" unique_id=235679102]
+current = true
+far = 420.0
+
+[node name="Overlay" type="CanvasLayer" parent="." unique_id=1452861717]
+
+[node name="BlackCurtain" type="ColorRect" parent="Overlay" unique_id=1584288535]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.02, 0.03, 0.06, 1)
+
+[node name="StudioCard" type="VBoxContainer" parent="Overlay" unique_id=1730636881]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -90.0
+offset_right = 360.0
+offset_bottom = 90.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="@Label@44" type="Label" parent="Overlay/StudioCard" unique_id=1896127989]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0.98, 0.83, 0.36, 1)
+text = "SIIDONA ENTERTAINMENT"
+horizontal_alignment = 1
+
+[node name="@Label@45" type="Label" parent="Overlay/StudioCard" unique_id=1447056754]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.9, 0.92, 0.97, 1)
+text = "An entertainment initiative by MELAX DIGITALS"
+horizontal_alignment = 1
+
+[node name="TitleCard" type="VBoxContainer" parent="Overlay" unique_id=1660943011]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -170.0
+offset_right = 380.0
+offset_bottom = 170.0
+alignment = 1
+
+[node name="@TextureRect@46" type="TextureRect" parent="Overlay/TitleCard" unique_id=328511067]
+custom_minimum_size = Vector2(720, 290)
+layout_mode = 2
+texture = ExtResource("8_knn28")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="ChapterBanner" type="Label" parent="Overlay" unique_id=304120727]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -110.0
+offset_bottom = -42.0
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(0.98, 0.85, 0.4, 1)
+text = "CHAPTER 1 — THE NEW YORK MISSION"
+horizontal_alignment = 1
+
+[node name="SkipButton" type="Button" parent="Overlay" unique_id=159797044]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -66.0
+offset_right = -24.0
+offset_bottom = -20.0
+text = "SKIP INTRO >>"

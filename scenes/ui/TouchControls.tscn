@@ -1,0 +1,123 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/TouchControls.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_joystick_bg.png" id="2_jbg"]
+[ext_resource type="Texture2D" path="res://assets/ui/touch_joystick_knob.png" id="3_jknob"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_jump.png" id="4_jump"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_run.png" id="5_run"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_crouch.png" id="6_crouch"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_interact.png" id="7_interact"]
+[ext_resource type="Texture2D" path="res://assets/ui/btn_pause.png" id="8_pause"]
+
+[node name="TouchControls" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_script")
+
+[node name="JoystickArea" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 26.0
+offset_top = -214.0
+offset_right = 246.0
+offset_bottom = -20.0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="JoystickBG" type="TextureRect" parent="JoystickArea"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = 178.0
+offset_bottom = 172.0
+mouse_filter = 2
+texture = ExtResource("2_jbg")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="JoystickKnob" type="TextureRect" parent="JoystickArea/JoystickBG"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 44.0
+offset_right = 112.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("3_jknob")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RightCluster" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -255.0
+offset_right = -18.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BtnJump" type="TextureButton" parent="RightCluster"]
+layout_mode = 0
+offset_left = 186.0
+offset_top = 18.0
+offset_right = 278.0
+offset_bottom = 110.0
+texture_normal = ExtResource("4_jump")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnRun" type="TextureButton" parent="RightCluster"]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 34.0
+offset_right = 162.0
+offset_bottom = 122.0
+texture_normal = ExtResource("5_run")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnCrouch" type="TextureButton" parent="RightCluster"]
+layout_mode = 0
+offset_left = 68.0
+offset_top = 136.0
+offset_right = 156.0
+offset_bottom = 224.0
+texture_normal = ExtResource("6_crouch")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnInteract" type="TextureButton" parent="RightCluster"]
+layout_mode = 0
+offset_left = 178.0
+offset_top = 126.0
+offset_right = 274.0
+offset_bottom = 222.0
+texture_normal = ExtResource("7_interact")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnPause" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 82.0
+grow_horizontal = 0
+texture_normal = ExtResource("8_pause")
+ignore_texture_size = true
+stretch_mode = 5

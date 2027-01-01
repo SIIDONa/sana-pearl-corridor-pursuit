@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/world/TrafficVehicle.gd" id="1_i8f7v"]
+[ext_resource type="PackedScene" path="res://assets/models/world/ny_taxi.glb" id="2_nhhpw"]
+
+[node name="TrafficVehicle" type="Node3D" unique_id=438575440]
+script = ExtResource("1_i8f7v")
+
+[node name="ModelPivot" type="Node3D" parent="." unique_id=787523864]
+
+[node name="VehicleMesh" type="Node3D" parent="ModelPivot" unique_id=1034709813 instance=ExtResource("2_nhhpw")]

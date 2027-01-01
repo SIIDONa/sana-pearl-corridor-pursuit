@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/HeroCharacter.gd" id="1_wx6h7"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/sana_hero.glb" id="2_peufs"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_an8n0"]
+radius = 0.36
+height = 1.76
+
+[node name="Hero" type="CharacterBody3D" unique_id=276813524]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_wx6h7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=858332956]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+shape = SubResource("CapsuleShape3D_an8n0")
+
+[node name="SurfaceRay" type="RayCast3D" parent="." unique_id=286204794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+target_position = Vector3(0, -0.55, 0)
+
+[node name="ChestPearlLight" type="OmniLight3D" parent="." unique_id=1291896973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.32, -0.35)
+light_color = Color(1, 0.83, 0.42, 1)
+light_energy = 1.15
+omni_range = 3.8
+
+[node name="ModelRoot" type="Node3D" parent="." unique_id=1872440701]
+
+[node name="HeroMesh" type="Node3D" parent="ModelRoot" unique_id=1246871898 instance=ExtResource("2_peufs")]
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=170004895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=765489699]
+transform = Transform3D(1, 0, 0, 0, 0.9553365, 0.29552022, 0, -0.29552022, 0.9553365, 0, 0, 0)
+spring_length = 4.3
+margin = 0.25
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=1738250768]
+fov = 58.0
+far = 420.0

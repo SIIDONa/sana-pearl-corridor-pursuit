@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/Pedestrian.gd" id="1_jnhno"]
+[ext_resource type="PackedScene" path="res://assets/models/characters/pedestrian.glb" id="2_r76um"]
+
+[node name="Pedestrian" type="Node3D" unique_id=390058631]
+script = ExtResource("1_jnhno")
+
+[node name="ModelRoot" type="Node3D" parent="." unique_id=196920742]
+
+[node name="PedMesh" type="Node3D" parent="ModelRoot" unique_id=1818395545 instance=ExtResource("2_r76um")]

@@ -1,0 +1,119 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/EndingCinematic.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/sana_pearl_logo.png" id="2_logo"]
+
+[node name="EndingCinematic" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="SubtitlePanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -110.0
+offset_right = 360.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Margin" type="MarginContainer" parent="SubtitlePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="SubtitleLabel" type="Label" parent="SubtitlePanel/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.50, 1)
+theme_override_font_sizes/font_size = 18
+text = "Evidence discovered..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SummaryCenter" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SummaryCard" type="PanelContainer" parent="SummaryCenter"]
+visible = false
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="SummaryCenter/SummaryCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="SummaryCenter/SummaryCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Logo" type="TextureRect" parent="SummaryCenter/SummaryCard/Margin/VBox"]
+custom_minimum_size = Vector2(0, 125)
+layout_mode = 2
+texture = ExtResource("2_logo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CompleteTitle" type="Label" parent="SummaryCenter/SummaryCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.83, 0.36, 1)
+theme_override_font_sizes/font_size = 26
+text = "CHAPTER 1 COMPLETE — THE PEARL TRACE"
+horizontal_alignment = 1
+
+[node name="NextHook" type="Label" parent="SummaryCenter/SummaryCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.90, 0.98, 1)
+theme_override_font_sizes/font_size = 15
+text = "The Sana Pearl has been moved again. Pursuit continues to Stage 2..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatsLabel" type="Label" parent="SummaryCenter/SummaryCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.68, 1)
+theme_override_font_sizes/font_size = 16
+text = "Stats..."
+horizontal_alignment = 1
+
+[node name="BrandSub" type="Label" parent="SummaryCenter/SummaryCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.72, 0.62, 1)
+theme_override_font_sizes/font_size = 12
+text = "SIIDONA ENTERTAINMENT — An entertainment initiative by MELAX DIGITALS"
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="SummaryCenter/SummaryCard/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="BtnReplay" type="Button" parent="SummaryCenter/SummaryCard/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "REPLAY CHAPTER 1"
+
+[node name="BtnMainMenu" type="Button" parent="SummaryCenter/SummaryCard/Margin/VBox/Buttons"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "MAIN MENU"
