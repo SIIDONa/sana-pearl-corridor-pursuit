@@ -4,6 +4,9 @@
 
 > *One Pearl. Six Cities. One Mission.*
 
+## Download for Android (ARM64 + ARM32 Universal APK)
+- **[Download `sana_pearl_ch1.apk` (63 MB)](https://github.com/SIIDONa/sana-pearl-corridor-pursuit/raw/refs/heads/main/build/sana_pearl_ch1.apk)** — Supports both `arm64-v8a` (64-bit) and `armeabi-v7a` (32-bit) Android devices (`Android 7.0+`).
+
 ## Overview
 A playable 3D Action Adventure / Stealth prototype built with **Godot 4.8** (GL Compatibility renderer optimized for Android 30 FPS).
 
